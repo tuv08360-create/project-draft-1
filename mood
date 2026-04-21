@@ -1,0 +1,94 @@
+# -------------------------
+# Song Class
+# -------------------------
+class Song:
+    def __init__(self, title, artist, mood):
+        self.title = title
+        self.artist = artist
+        self.mood = mood
+
+    def display(self):
+        print(f"{self.title} - {self.artist}")
+
+
+# -------------------------
+# MoodSync System
+# -------------------------
+class MoodSync:
+    def __init__(self):
+        self.songs = [
+            Song("Blinding Lights", "The Weeknd", "Late Night"),
+            Song("Die For You", "The Weeknd", "Heartbreak"),
+            Song("PILLOWTALK", "Zayn", "Late Night"),
+            Song("Talk Too Much", "Chase Atlantic", "Chill"),
+            Song("Apocalypse", "Cigarettes After Sex", "Heartbreak"),
+            Song("Sweater Weather", "The Neighbourhood", "Chill"),
+            Song("Alright", "Kendrick Lamar", "Gym"),
+            Song("Starboy", "The Weeknd", "Main Character"),
+        ]
+
+    def get_playlist(self, mood):
+        print(f"\n🎧 Your {mood} Playlist:\n")
+        for song in self.songs:
+            if song.mood == mood:
+                song.display()
+
+    def mood_description(self, mood):
+        descriptions = {
+            "Late Night": "You exist between 2AM thoughts and city lights 🌃",
+            "Heartbreak": "You romanticize pain like it's poetry 💔",
+            "Chill": "You float through life like background music ☁️",
+            "Main Character": "You walk like there's a camera on you 🎬",
+            "Gym": "You turn pain into power 💪"
+        }
+        print("\n🧠 Mood Insight:")
+        print(descriptions.get(mood, "Unknown vibe"))
+
+    def music_persona(self, mood):
+        personas = {
+            "Late Night": "The Midnight Dreamer",
+            "Heartbreak": "The Emotional Poet",
+            "Chill": "The Soft Soul",
+            "Main Character": "The Cinematic Icon",
+            "Gym": "The Power Machine"
+        }
+        print("\n🌟 Your Music Persona:")
+        print(personas.get(mood, "Undefined"))
+
+
+# -------------------------
+# Main Program
+# -------------------------
+def main():
+    app = MoodSync()
+
+    print("🎧 Welcome to MOODSYNC 🎧")
+    print("Choose your mood:")
+    print("1. Late Night")
+    print("2. Heartbreak")
+    print("3. Chill")
+    print("4. Main Character")
+    print("5. Gym")
+
+    choice = input("Enter choice: ")
+
+    mood_map = {
+        "1": "Late Night",
+        "2": "Heartbreak",
+        "3": "Chill",
+        "4": "Main Character",
+        "5": "Gym"
+    }
+
+    mood = mood_map.get(choice)
+
+    if mood:
+        app.get_playlist(mood)
+        app.mood_description(mood)
+        app.music_persona(mood)
+    else:
+        print("Invalid choice!")
+
+
+if __name__ == "__main__":
+    main()
